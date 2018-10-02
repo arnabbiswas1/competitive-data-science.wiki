@@ -41,13 +41,19 @@
 					- Note the randomness over the indices. That is, we see some horizontal patterns but no vertical ones. It means that the data is properly shuffled.  
 					- plt.scatter(range(len(x)), x, c =y)
 						- We can color code the points according to their labels.
+
+                                                [[https://github.com/arnabbiswas1/competitive-data-science/blob/master/pictures/week2/index_vs_values_by_class.PNG]]
+
 						- Feature may be quite good as it gives nice class separation.
 							- Here data is not shuffled. It's sorted by class label.
 			- Statistics using pandas describe() function 
 				- df.describe(), x.mean(), x.var()
 			- x.value_counts()
 			- x.isnull()
-				- Null patterns can also be visualized (Check??)
+				- Null patterns can also be visualized (How???)
+                                
+                                [[https://github.com/arnabbiswas1/competitive-data-science/blob/master/pictures/week2/index_vs_values_null_values.PNG]]
+
 			- Full list of functions
 				- Histograms
 					- plt.hist(x)
