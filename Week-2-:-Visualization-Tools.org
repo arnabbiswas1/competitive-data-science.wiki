@@ -11,6 +11,7 @@
 				- And more
 		- Spend some time looking into the data. Print the data, take a closer look into it. Look for something interesting.
 		- Explore individual features (Visualization For Individual Features)
+
 			- Histograms
 				- Splits a feature into bins and show how many points fall into each bin. 
 				- Could be misleading in some cases, so try to use different bin sizes. 
