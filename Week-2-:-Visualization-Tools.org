@@ -71,15 +71,27 @@
 				- Scatter plot (Need to capture the screen shots)
 					- Plot one feature against another one : plt.scatter(x1, x2)
 						- For a classification task, it's convenient color ocde the points with their labels
+
+                                                [[https://github.com/arnabbiswas1/competitive-data-science/blob/master/pictures/week2/scatter_plot.PNG]]
+
 						- For regression task,  the heat map like coloring can be used. Or alternatively, the target value can be visualized by point size.
 					- It can be used to check if the data distribution across train and test are same.
+
+                                                [[https://github.com/arnabbiswas1/competitive-data-science/blob/master/pictures/week2/scatter_plot_by_class.PNG]]
+
 						- In the scatter plot, we can have points colored (say red, blue) based on the class label. The points representing will be in a different colour (gray). Since it does not have a class label, it can't be blue or red. Ideally, the gray points should be mixed with red and blue. If they are not (say gray points are in a completely different region than red and blue) then the test set is not representing the train set. It could be a bug or it could be a overfitted feature; something which is not healthy.
 					- Another example
 						- Here there is a relationship between x1 and x2 : x1 + x2 <= 1
+
+                                                [[https://github.com/arnabbiswas1/competitive-data-science/blob/master/pictures/week2/x1_x2_scatter.PNG]]
+
 						- This relationship between two features can be used by generating new features
 							- For tree based models, generate new features like difference between two features or ratio between two features
 					- Another example
 						- The relationship between features are complex
+
+                                                [[https://github.com/arnabbiswas1/competitive-data-science/blob/master/pictures/week2/scatter_triangle.PNG]]
+
 						- The goal is not to decode the features, but to generate new features
 						- The new feature could be to which triangle each point belongs to
 					- pd.scatter_matrix(df)
@@ -89,6 +101,9 @@
 			    - df.corr(), plt.matshow()
 					- Some kind of distance between the columns of feature table can be computed and store them into a matrix of size number of features by a number of features.
 						- For Example, correlation matrix : Correlation between columns
+
+                                                [[https://github.com/arnabbiswas1/competitive-data-science/blob/master/pictures/week2/corr_plot.PNG]]
+
 						- We can compute other things than correlation. For example, how many times one feature is larger than the other, i.e. how many rows are there for which the value of the first feature is greater than the value of the second feature.
 						- Or, how many distinct combinations the features have in their dataset
 						- Such custom functions can be build manually and the corresponding matrix can be displayed using matshow
