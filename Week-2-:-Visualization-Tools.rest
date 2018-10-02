@@ -1,0 +1,98 @@
+	- Visualization Tools
+		- Why
+			- Explore individual features
+				- Histograms
+				- Plots
+				- Statistics
+			- Explore feature relations (Feature Pairs and Feature Groups)
+				- Scatter plots
+				- Correlation plots
+				- Plot (index vs feature statistics)
+				- And more
+		- Spend some time looking into the data. Print the data, take a closer look into it. Look for something interesting.
+		- Explore individual features (Visualization For Individual Features)
+			- Histograms
+				- Splits a feature into bins and show how many points fall into each bin. 
+				- Could be misleading in some cases, so try to use different bin sizes. 
+				- It aggregates the data, so we cannot see, for example, if all the values are unique or there are a lot of repeated values. 
+				- (For Example), a histogram may show that most of the values of a feature lies in the bin around 0 (A sharp peak). But, the moment we take a log of the feature, we can see, there are values other than 1 (log(1) = 0)
+					- Never make a decision based on a single plot. If there is a hypothesis, make several different plots to prove it.
+					- The peak represents the mean value of the feature. The org filled missing values with mean value of the feature.
+						- How to use missing values
+							- The missing values can be filled with NAs. XGBoost has a algorithm which fills missing values. So, XGBoost may benefit from missing values.
+							- Or fill the missing values with some values outside the feature range (say, -999)
+							- Or create another feature which will indicate that the value was missing. These kinds of features help linear models.
+			- Plot (index vs Values)
+				- x axis : row index
+				- y axis : Feature values
+				- plt.plot(x, '.')
+					- It's important not to connect the points with lines, but only draw circles.
+					- If we see horizontal lines in these plots, we understand that there are lot of repeated values.
+					- Note the randomness over the indices. That is, we see some horizontal patterns but no vertical ones. It means that the data is properly shuffled.  
+					- plt.scatter(range(len(x)), x, c =y)
+						- We can color code the points according to their labels.
+						- Feature may be quite good as it gives nice class separation.
+							- Here data is not shuffled. It's sorted by class label.
+			- Statistics using pandas describe() function 
+				- df.describe(), x.mean(), x.var()
+			- x.value_counts()
+			- x.isnull()
+				- Null patterns can also be visualized (Check??)
+			- Full list of functions
+				- Histograms
+					- plt.hist(x)
+				- Plot (index versus value):
+					- plt.plot(x, ‘.’)
+				- Statistics:
+					- df.describe()
+					- x.mean()
+					- x.var()
+				- Other tools:
+					- x.value_counts()
+					- x.isnull()
+		- Explore feature relations (Visualization For a group of features)
+			- Feature Pairs
+				- Scatter plot (Need to capture the screen shots)
+					- Plot one feature against another one : plt.scatter(x1, x2)
+						- For a classification task, it's convenient color ocde the points with their labels
+						- For regression task,  the heat map like coloring can be used. Or alternatively, the target value can be visualized by point size.
+					- It can be used to check if the data distribution across train and test are same.
+						- In the scatter plot, we can have points colored (say red, blue) based on the class label. The points representing will be in a different colour (gray). Since it does not have a class label, it can't be blue or red. Ideally, the gray points should be mixed with red and blue. If they are not (say gray points are in a completely different region than red and blue) then the test set is not representing the train set. It could be a bug or it could be a overfitted feature; something which is not healthy.
+					- Another example
+						- Here there is a relationship between x1 and x2 : x1 + x2 <= 1
+						- This relationship between two features can be used by generating new features
+							- For tree based models, generate new features like difference between two features or ratio between two features
+					- Another example
+						- The relationship between features are complex
+						- The goal is not to decode the features, but to generate new features
+						- The new feature could be to which triangle each point belongs to
+					- pd.scatter_matrix(df)
+						- When number of features are small, all the pairwise scatter matrix can be plotted using pd.scatter_matrix(df)
+						- It presents the histogram and scatter plots together.
+							- Scatter plots gives very weak information about density. Histogram does not show feature interactions.
+			    - df.corr(), plt.matshow()
+					- Some kind of distance between the columns of feature table can be computed and store them into a matrix of size number of features by a number of features.
+						- For Example, correlation matrix : Correlation between columns
+						- We can compute other things than correlation. For example, how many times one feature is larger than the other, i.e. how many rows are there for which the value of the first feature is greater than the value of the second feature.
+						- Or, how many distinct combinations the features have in their dataset
+						- Such custom functions can be build manually and the corresponding matrix can be displayed using matshow
+							- If the matrix looks like a total mess, then the some clustering algorithms (K-Means) can be applied on the matrix and the features can be re-ordered. That will result in a better matrix.
+			- Feature Groups 
+				- There could be groups of similar features and it will be good idea to generate new features based on the groups
+					- May be some statistics calculated over the group may work as a new feature 
+				- Visualization which help in finding feature groups
+					- We calculate the statistics of each feature, for example, mean value, and then plot it against column index (df.mean().plot(style='.'))
+						- The plot looks random if the features are not sorted based on the statistics (feature mean)
+							- Once we sort the feature indices based on the mean, the feature groups will be visible [df.mean().sort_values().plot(style='.')]
+		- Summary 
+			- Explore individual features
+				- Histogram
+				- Plot (index vs value)
+				- Statistics
+			- Explore feature relations
+				- Pairs
+					− Scatter plot, scatter matrix
+					− Corrplot
+				- Groups
+					− Corrplot + clustering
+					− Plot (index vs feature statistics)
