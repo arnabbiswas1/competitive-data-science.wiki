@@ -11,17 +11,16 @@
 				- And more
 		- Spend some time looking into the data. Print the data, take a closer look into it. Look for something interesting.
 		- *Explore individual features (Visualization For Individual Features)*
-                        
 			- *Histograms*
 				- Splits a feature into bins and show how many points fall into each bin. 
 				- Could be misleading in some cases, so try to use different bin sizes. 
 				- It aggregates the data, so we cannot see, for example, if all the values are unique or there are a lot of repeated values. 
 
-                               [[https://github.com/arnabbiswas1/competitive-data-science/blob/master/pictures/week2/Histogram_1.PNG]]
+				[[https://github.com/arnabbiswas1/competitive-data-science/blob/master/pictures/week2/Histogram_1.PNG]]
 
 				- (For Example), a histogram may show that most of the values of a feature lies in the bin around 0 (A sharp peak). But, the moment we take a log of the feature, we can see, there are values other than 1 (log(1) = 0)
 
-                                        [[https://github.com/arnabbiswas1/competitive-data-science/blob/master/pictures/week2/Histogram_2.PNG]]
+				[[https://github.com/arnabbiswas1/competitive-data-science/blob/master/pictures/week2/Histogram_2.PNG]]
 
 					- Never make a decision based on a single plot. If there is a hypothesis, make several different plots to prove it.
 					- The peak represents the mean value of the feature. The org filled missing values with mean value of the feature.
@@ -32,10 +31,10 @@
 			- *Plot (index vs Values)*
 				- x axis : row index
 				- y axis : Feature values
-
-                                [[https://github.com/arnabbiswas1/competitive-data-science/blob/master/pictures/week2/index_vs_values.PNG]]
-
 				- plt.plot(x, '.')
+
+					[[https://github.com/arnabbiswas1/competitive-data-science/blob/master/pictures/week2/index_vs_values.PNG]]
+
 					- It's important not to connect the points with lines, but only draw circles.
 					- If we see horizontal lines in these plots, we understand that there are lot of repeated values.
 					- Note the randomness over the indices. That is, we see some horizontal patterns but no vertical ones. It means that the data is properly shuffled.  
@@ -52,7 +51,7 @@
 			- x.isnull()
 				- Null patterns can also be visualized (How???)
                                 
-                                [[https://github.com/arnabbiswas1/competitive-data-science/blob/master/pictures/week2/index_vs_values_null_values.PNG]]
+				[[https://github.com/arnabbiswas1/competitive-data-science/blob/master/pictures/week2/index_vs_values_null_values.PNG]]
 
 			- Full list of functions
 				- Histograms
@@ -119,7 +118,7 @@
 						- The plot looks random if the features are not sorted based on the statistics (feature mean)
 							- Once we sort the feature indices based on the mean, the feature groups will be visible [df.mean().sort_values().plot(style='.')]
 
-                                                        [[https://github.com/arnabbiswas1/competitive-data-science/blob/master/pictures/week2/stat_for_feature_groups.PNG]]
+							[[https://github.com/arnabbiswas1/competitive-data-science/blob/master/pictures/week2/stat_for_feature_groups.PNG]]
 
 		- Summary 
 			- Explore individual features
