@@ -108,6 +108,9 @@
 						- Or, how many distinct combinations the features have in their dataset
 						- Such custom functions can be build manually and the corresponding matrix can be displayed using matshow
 							- If the matrix looks like a total mess, then the some clustering algorithms (K-Means) can be applied on the matrix and the features can be re-ordered. That will result in a better matrix.
+
+                                                        [[https://github.com/arnabbiswas1/competitive-data-science/blob/master/pictures/week2/corr_plot_clustered.PNG]]
+
 			- Feature Groups 
 				- There could be groups of similar features and it will be good idea to generate new features based on the groups
 					- May be some statistics calculated over the group may work as a new feature 
@@ -115,6 +118,9 @@
 					- We calculate the statistics of each feature, for example, mean value, and then plot it against column index (df.mean().plot(style='.'))
 						- The plot looks random if the features are not sorted based on the statistics (feature mean)
 							- Once we sort the feature indices based on the mean, the feature groups will be visible [df.mean().sort_values().plot(style='.')]
+
+                                                        [[https://github.com/arnabbiswas1/competitive-data-science/blob/master/pictures/week2/stat_for_feature_groups.PNG]]
+
 		- Summary 
 			- Explore individual features
 				- Histogram
