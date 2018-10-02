@@ -1,4 +1,4 @@
-	- Visualization Tools
+	- *Visualization Tools*
 		- Why
 			- Explore individual features
 				- Histograms
@@ -10,9 +10,9 @@
 				- Plot (index vs feature statistics)
 				- And more
 		- Spend some time looking into the data. Print the data, take a closer look into it. Look for something interesting.
-		- Explore individual features (Visualization For Individual Features)
+		- *Explore individual features (Visualization For Individual Features)*
                         
-			- Histograms
+			- *Histograms*
 				- Splits a feature into bins and show how many points fall into each bin. 
 				- Could be misleading in some cases, so try to use different bin sizes. 
 				- It aggregates the data, so we cannot see, for example, if all the values are unique or there are a lot of repeated values. 
@@ -29,7 +29,7 @@
 							- The missing values can be filled with NAs. XGBoost has a algorithm which fills missing values. So, XGBoost may benefit from missing values.
 							- Or fill the missing values with some values outside the feature range (say, -999)
 							- Or create another feature which will indicate that the value was missing. These kinds of features help linear models.
-			- Plot (index vs Values)
+			- *Plot (index vs Values)*
 				- x axis : row index
 				- y axis : Feature values
 
