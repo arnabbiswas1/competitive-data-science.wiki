@@ -1,0 +1,224 @@
+*** Introduction
+	- Depends on model types
+	- Feature Preprocessing is often a must
+	- Feature Generation helps to improve model quality
+	- Feature Types
+		- Numeric Features
+		- Categorical Features
+		- DateTime Features
+		- Ordinal Features 
+		- Coordinate Feature 
+	- Titanic Dataset (https://www.kaggle.com/c/titanic/data)
+		- Survived (or not) : Binary Feature
+		- Age/Fare : Numeric Feature
+		- SibSp and Parch are counts
+		- Sex/Cabin/Embarked are Categorical features
+		- Ticket is ID 
+		- Name is Text
+	- Why understanding the feature types are necessary
+		- Pre-processing improves quality of the model
+		- Generation of new features
+	- Feature Pre-processing
+		- Different features have different types
+		- Quality of the model depends on feature pre-processing
+		- Choice of pre-processing methods depend on the model we are going to use
+			- pclass is categorical and doesn't have linear dependency on survival (target variable)
+				 - Linear model will not perform good here 
+				 	- For linear model converting pclass into one-hot encoding is needed
+				 - For random forest that one-hot encoding is not needed. Random forest will put each class at each leaf and predict fine probabilities.
+	- Feature Generation
+		- Generation of new features to improve the quality of the model 
+		- Feature generation is also dependent on the model which is being used
+
+*** Feature Preprocessing & Feature Generation For Numeric Features
+	- Feature Preprocessing
+		- Numeric feature pre-processing depends on the model type (Tree Based Models vs Non-Tree based Models)
+		- There are models which do and don't depend on scaling
+		- Numeric feature preprocessing is different for tree and non-tree based models
+
+		- *Scaling*
+			- Tree based models do not depend on feature scaling. Even if a feature is multiplied by 10, the behavior does not change.
+			- Linear models, KNN and Neural Networks are impacted by feature scaling
+				- For KNN, if two features are of different scale, that will impact the prediction.
+				- For Linear Models, differently scaled features influence the models. 
+					- Generally regularization is applied to the co-efficients of linear models in equal amount. But regularization depends on feature scaling.
+					- Gradient descent may not work well without proper scaling.
+				- NN also needs feature pre-processing.
+			- Different feature scaling results in different model quality. This is just another hyper-parameter that need to be optimized. 
+			- Different Ways : Rescale different features to the same scale.
+				- sklearn MinMaxScaler
+					- Sets the min of a feature to zero and max to 1. After transformation feature values lie in the same range between 0 and 1. However distribution of values (represented by histogram, for example) of different features does not change.
+					- X = (X - min(X))/(max(x) - min(x))
+				
+				- sklearn StandardScaler
+					- Subtracts mean from the feature and divide by standard deviation. Gives a distribution of mean zero and standard deviation 1. 
+					- X = (X - mean(x))/std(X)
+				- After MinMaxScaling or StandardScaling, different feature's impact on non-tree based models will be similar. 
+				- For KNN, the bigger the feature is, the more important the feature is. We can optimize scaling parameters, to boost features which seems to be important (i.e. set different weights for different features)
+			- Scaling methodology should be considered as an important hyper-parameter in case scaling is necessary
+			
+		- *Outlier handling*
+			- Simple linear model are strongly influenced by outliers.
+			- This is not only applicable for feature values, but also for target values
+				- With an outlier in target, the model will predict abnormally high values for y (target variable)
+			- To handle outliers, we can clip feature values between two selected values of lower bound and upper bound (some percentile of the feature). May be the 1st and 99th percentile of the features.
+			- This process of clipping is well known in the finance domain and is called Winsorization.
+			- UPPERBOUND, LOWERBOUND = np.percentile(x, [1,99]); np.clip(x, UPPERBOUND, LOWERBOUND)
+			
+		- *Rank Transformation* (https://docs.scipy.org/doc/scipy-0.19.0/reference/generated/scipy.stats.rankdata.html)
+			- It sets spaces between properly sorted values to be equal
+			- This transformation is a better option than min max scaler if there are outliers. Because, rank transformation will move the outliers closer to other objects.
+				- Linear model, KNN, NN benefit from this transformation, if we don't have time to handle outliers manually.
+				- scipy.stats.rankdata
+					- rank([-100, 0, 1e5]) == [0,1,2]
+					- rank([1000,1,10]) = [2,0,1]
+				- To apply rank transformation on test data, we need to store the created mappings from feature values to their rank values. Or alternatively, concat the train and test data before applying rank transformation.
+
+		- *(Log Transformation) & (Raising to the power < 1)*
+			- Both these transformations help non-tree based models, specially neural networks
+			- Log Tranform : np.log(1 + x)
+			- Raising to the power < 1 : np.sqrt(x + 2/3)
+			- Apply log transformation or apply square root of the data (For Example. Or any other transformation of type "Raising to the power < 1").
+			- These transformations drive too big values closer to features average value. The values near zero become a bit more distinguishable
+			- NN results improve significantly because of one of these two transformations.
+		
+		- Sometimes a model produce better result when the result of different pre-processing is concatenated or mix models trained on different preprocessed data. Linear, KNN, NN benefit hugely from this.
+
+	- *Feature Generation* 
+		- Create new features based on knowledge about existing features and the task (the problem we are trying to solve).
+		- Some times prior knowledge helps (domain knowledge). Some times digging deeper into the data and creating/testing hypothesis is needed.
+		- Ability to dig deeper into the data (EDA) to gather insights and to build feature is the most important (Creates the difference between a good and great competitor).
+		- Adding, Multiplication, divisions and other feature interactions can be of help not only for linear models, but for non-linear models as well
+			- Although GBM is very powerful, it experiences difficulties with the approximation of multiplication and divisions. Adding such features explicitly can result in more robust models with lesser number of trees.
+		- Another example
+			- If we know the prices of the products, use the fraction part of the prices as a new feature. If the product cost is 2.49, the fraction part is 0.49 (New feature).
+			- This fraction impacts people's perception about the price.
+		- Another example
+			- Spam Bot vs Human : No human being can write messages at an exact interval of 1 second
+		- Summary : Feature Generation is done based on creativity, prior knowledge and EDA
+	- *Conclusion*
+		- Numeric feature preprocessing (Scaling and Rank) is different for tree and non-tree models
+			- Tree-based models doesn’t depend on scaling 
+			- Non-tree-based models hugely depend on scaling
+		- Treat scaling as an important hyper parameter in cases when the choice of scaling impacts predictions quality
+		- Most often used pre-processing are:
+			- MinMaxScaler to [0,1]
+			- StandardScaler to mean==0, std==1
+			- Rank - sets spaces between sorted values to be equal
+			- np.log(1+x) and np.sqrt(1+x)
+		- Feature generation is powered by:
+			- Prior knowledge
+			- Exploratory data analysis
+
+*** Feature Handling For Categorical (Nominal) and Ordinal features
+	- Topics to be covered
+		- What kind of pre-processing is needed for each model type?
+		- What is the difference between categorical & ordinal features?
+		- How we can we create new features from them?
+	- *Feature Preprocessing*
+		- For Titanic DataSet sex, cabin and embarked are usual categorical features (nominal?). 
+		- pClass (Ticket Class) is ordinal (ordered categorical feature) : Accepts three numeric values 1, 2, 3
+			- Ordered in some meaningful way. First class is expensive than the other.
+		- Difference between Numerical vs Ordinal Features
+			-  If Pclass would have been a numeric feature, we could say that the difference between first, and the second class is equal to the difference between second and the third class, but because Pclass is ordinal, we don't know which difference is bigger.
+			- The pre-processing which can be applied for Numeric feature, will not work for ordinal features 
+		- Another example of Ordinal Feature is : Level of education : kindergarten, school, undergraduate, bachelor, master, and doctoral. These categories are sorted in increasingly complex order which can be proved to be useful.
+			- Difference among different categories are not equal.
+		- *Label Encoding*
+			- The simplest way to encode a categorical feature is to map it's unique values to different numbers.
+			- This method works fine with trees, because, tree methods can split features and extract most of the useful values in categories on it's own.
+			- Non-Tree based models can't use these features effectively. For Linear models, KNN or Neural Networks, categorical features need to be handled differently (see one hot encoding below).
+			- Thus Tree based models perform much better with Label Encoding.
+			- Another Example for Label Encoding
+				- Embarked (Values : S, C, Q)
+					- Need to handle categorical values. For Pclass values were already in numeric format. But for embarked that has to happen first.
+					- Methods
+						- Map categories to numeric values in alphabetically sorted order 
+							- [S, C, Q] -> [2, 1, 3]
+							- This is the default behavior of sklearn.preprocessing.LabelEncoding
+						- Map categories to numeric values in order of appearance in the data
+							- [S, C, Q] -> [1, 2, 3]
+							- The categories appeared in the data following this order : S, C, Q
+							- This makes sense if data (w.r.t. this particular feature) is sorted in some meaningful way.
+							- This is the default behavior of pandas.factorize
+		- *Frequency Encoding*
+			- Encode this feature via mapping values to their frequencies
+			- If 30% of Embarked is equal to C and 50% to S and the rest 20% is equal to Q, using frequency encoding, this values can be changed accordingly: C to 0.3, S to 0. 5, and Q to 0.2.
+			- It preserves some information about values distribution. 
+			- Helpful for both linear and tree models. 
+				- For linear model, the encoded feature is useful if value frequency is correlated to the target value. 
+				- For tree based model, it results in lesser number of split because of the same reason (?)
+			- If there are multiple categories with same frequency, those categories won't be distinguishable in this new feature (after feature encoding). 
+				- We might a apply rank operation (ranked frequency encoding) here in order to deal with such ties. 
+		- *One Hot Encoding*
+			- Label and Frequency encoding works for tree based models. But, Linear models do not work well for Label Encoded features. Hence, one hot encoding (Method to handle categorical features for non-tree based models)
+			- pandas.get_dummies, sklearn.preprocessing.OneHotEncoder
+			- How it works : We need to make new code for each unique value in the future, and put one in the appropriate place.
+			- It works well for linear models, kNN, neural networks.
+			- One hot encoded feature is already scaled because minimum of this feature is zero and maximum is one.  
+			- If there are fewer IMPORTANT numeric features and hundreds of binary features (produced by one-hot encoding), it could become difficult for tree-methods to use numeric features efficiently. 
+				- Tree based methods will slow down, not always improving their results. 
+				- If categorical feature has too many unique values, too many new columns will be added with a few non-zero values. To store these new arrays efficiently, sparse matrices are used.
+					- If number of non-zero values is far less than half of all the values, using sparse matrices makes sense. Sparse matrices are useful with categorical features or text data. XGBoost, LightGBM, sklearn can work with these sparse matrices directly.
+	- *Feature Generation*
+		- Feature interaction between several categorical features. Useful for non tree based models namely, linear model, kNN.
+		    - For example, say the target depends on both Pclass & sex feature. Then linear model could adjust its predictions for every possible combination of these two features, and get a better result.
+		    - It can be done by concatenating strings from both the features and then one hot encoding the resultant feature. For example, for a particular row, if pclass is 3 and sex is male, the feature could be one hot encoding of 3male. 
+	- *Conclusion*
+		- Values in ordinal features are sorted in some meaningful order
+		- Label encoding maps categories to numbers
+		- Frequency encoding maps categories to their frequencies
+		- Label and Frequency encodings are often used for tree based models
+		- One-hot encoding is often used for non-tree-based models
+		- Interactions of categorical features can help linear models and KNN
+
+*** Feature Generation For Date time and co-ordinates
+	- Basic feature generation for datetime and coordinates
+	- *Feature generation for Datetime*
+		- Linear in nature
+		- Has several different parts : year, date, week
+		- Two types of features generated based on datetime
+			- Time moments in a period 
+			- Time passed since particular event
+			- 1. Periodicity
+				- Day number in a week, month, season, year, second, minute, hour etc.
+				    - Useful to capture repeatative patterns in the data
+				    - We can add non-common periods which influence the data as feature. For example, if we are to predict efficiency of medication, but patients receive pills one time every three days, we can consider this as a special time period. 
+			- 2. Time Since particular event
+				- This can be row-independent or row-dependent
+				- Row independent moment
+					- Time passed since one general moment for all data (Time since Jan 1, 1970)
+					- All rows become pairable (?) with each other in one time scale.
+				- Row dependent moment
+					- Number of days since next holidays or time passed after last holiday
+					- For example, for Rossman competition to predict sales, new features could be time since last holiday or weekend or sale campaign. Or number of days left for these events.
+					- So, keeping all these in mind, for Rossman the generated features could be  like the following
+						- week day
+						- how many days have passed since Jan 2014
+						- isHoliday : Binary feature
+						- days till next/closest holiday
+			- 3. Difference between dates
+				- Sometimes we have several date time columns in our data
+				- Possible generated features
+				    - Subtract one feature (date) from another (date)
+				    - Or subtract generated features
+				 - For example, in churn prediction problem, for each customer, we have registration date, last purchase date and last call date
+				 	- A generated feature could be difference between registration date and last purchase date or last call date.
+				 	- The difference between last two actions (purchase and call) could also be a feature : Number of days between these two actions. 
+	 	- New datetime features are generally numeric (like time since 1970) or categorical (day of the week) in nature. These features should go through the pre-processing discussed earlier.
+	 	   
+	- *Feature generation for coordinates* 
+		- Competition : Predicting Real Estate Price in "Deloitte : Western Australia Rental Prices", "Sberbank Russian Housing Market"
+		- Calculate distances to the important points to the map
+		    - If there is additional data about infrastructure/buildings, distance to the nearby shop, hospital, distance to the best school etc. If such data is not there, extract interesting points on the map from training/ test data. For example, divide the map into squares/grid, and within each square, find the most expensive flat, and for every other object in the square, add the distance to that flat. Or organize data points into clusters, and then use centers of clusters as important points. Or find some special areas, like the area with very old buildings and add distance to this one.
+		- Aggregate statistics about surrounding area : Another approach is to calculate aggregated statistics for objects surrounding area. For example, number of flats around this particular point, representing area's popularity. Or add mean real estate price indicating how expensive area around selected point is. 
+		- Rotation of coordinates : If coordinates are used to train decision trees, slightly rotated coordinates can act as new features. It helps a model to make more precise selections on the map. Exact rotation needed needs to be found out, so we may want to add rotations like 45 or 22.5 degrees (etc). For example, say the street is dividing an area into two parts : high priced district above the street, and the low priced district below it. If the street is slightly rotated (line a inclined plane), trees will make lot of splits around the street. But if rotated coordinates are used, these two districts can be divided by a single split.
+	- *Conclusion*
+		- Datetime
+			- Periodicity
+			- Time since row-independent/dependent event
+			- Difference between dates
+		- Coordinates
+			- Interesting places from train/test data or additional data
+			- Centers of clusters
+			- Aggregated statistics
