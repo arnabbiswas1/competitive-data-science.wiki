@@ -1,0 +1,66 @@
+### Model
+	- It takes data and produces answers
+### ML Algorithms
+	- Linear
+		- Decision boundary is linear (line, plane)
+			- Splits space into two subspaces
+		- Logistic Regression, SVM : Linear Models with different loss functions
+		- Specially Good for sparse high dimensional data
+		- Can't separate out non-linear data
+		- sklearn, vowpal wabbit
+			- vowpal wabbit works for really large dataset
+	- Tree Based
+		- DT, RF, GBDT
+		- Non-Linear decision boundary
+			- Splits space into boxes
+
+		- Divide and conquer approach to divide space into sub-spaces
+		- Different kinds of trees can be bound together
+		- Default for tabular data
+		- It's hard to capture linear dependencies. Will need lot of splits.
+		- sklearn, xgboost (GBM), lightgbm (GBM)
+	- KNN	
+		- K-Nearest Neighbors
+		- Points nearer to each other have similar behavior
+		- classification
+		- Uses distance functions to find how close two points are
+			- Heavily depends on how the closeness is measured 
+		- sklearn : Provides different distance functions
+	- Neural Networks
+		- Black Box
+		- Creates most efficient decision boundaries compared to tree based models
+			- Feed-forward NNs produce smooth non-linear decision boundaries
+		- Tensor Flow Playground
+		- Images, Sequences, Text, Sounds
+		- TF, Keras, PyTorch, Lasagne, mxnet
+		- PyTorch is easier to use
+	- Most powerful methods are Gradient Boosted Trees and Neural Networks
+		- But don't underestimate others
+			- Linear and KNN
+	- No Free Lunch
+		- There is no method which outperforms all others for all tasks
+		- Every method is not good for some task
+		- All tasks can not be performed by a single algorithm
+		- No silver bullet algo for all problems
+	- Links
+		- http://arogozhnikov.github.io/2016/06/24/gradient_boosting_explained.html
+			- [Arnab] Best explanation is the Machine Learning book
+		- https://www.datasciencecentral.com/profiles/blogs/random-forests-explained-intuitively
+		- https://www.analyticsvidhya.com/blog/2018/03/introduction-k-neighbours-algorithm-clustering/
+		- http://docs.h2o.ai/h2o/latest-stable/h2o-docs/data-science.html
+	- Stacking
+		- Scikit-Learn does not do stacking directly. Use an open source implementation such as brew (available at https://github.com/viisar/brew).
+
+### Software/Hardware Requirement
+	- 32GB RAM, 6 core
+		- 16GB RAM, 4 core will do
+	- Hardware
+		- 64GB is sufficient. 128 GB is also good.
+		- 6 cores is sufficient. Sometimes 32 is not enough
+		- SSD is important for training large NN with large number of images
+	- AWSSpot Instance
+		- Unused instance. Can lose the instance if you under quote compared to the market.
+	- Software
+		- XGBoost, LightGBM, Keras (NN), tsne
+		- Vowpal Wabbit (Fast and For large DS), libfm & libffm (Factorization Machines - Click through Rate predictions), fast_rgf (Ensembles)
+		- Anaconda
