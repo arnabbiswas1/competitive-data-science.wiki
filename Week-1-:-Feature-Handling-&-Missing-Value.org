@@ -1,4 +1,4 @@
-*** Introduction
+*** Introduction : Feature Preprocessing & Feature Generation
 	- Depends on model types
 	- Feature Preprocessing is often a must
 	- Feature Generation helps to improve model quality
@@ -222,3 +222,20 @@
 			- Interesting places from train/test data or additional data
 			- Centers of clusters
 			- Aggregated statistics
+
+*** Missing Values
+	- Missing values could look like NAs, empty strings, or outliers like -999. Sometimes they can contain useful information by themselves, like what was the reason of missing value occurring here? How to use that information effectively? How to engineer new features from them? 
+	- Springfield competition 
+		- Missing values had following forms (Manually identified) : NA Values (Not a number), Empty String, -1, Very Large Numbers, -99999 (and less), 999, 99
+		- How can we found out that -1 is a missing value : We plot histogram for the variable and found out that the variable has uniform distribution between 0 and 1. But, it has small peak of -1 values. So, if there were "NA" values there, we can assume those were replaced by -1 values.
+		- Or from the histogram we may identify that missing values (NA) were replaced by feature average.
+		- So, missing values can be hidden from us, i.e. NA values may be replaced by some other numbers.
+	- How to do Missing value imputation (fillna approaches)?
+		- Replace NA with some value outside feature value range (-1, -999 etc) 
+			- Advantage : Creates a different category for missing value.
+			- Disadvantage : Performance of linear models, neural netwroks may suffer
+		- Replace NA with mean or median
+			- Advantage : Works well for linear models & neural networks
+			- Disadvantage : For trees it can be harder to select object which had missing values. 
+		- Somehow reconstruct the value
+	- Check Missing values for each row as well as columns. If there is any trend of missingness it will be displayed.
